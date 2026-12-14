@@ -8,9 +8,9 @@
 		/>
 		<meta
 			name="description"
-			content="Online Library: a web application for browsing and managing a collection of books."
+			content="Online Library — a web application for managing a personal book collection."
 		/>
-		<title>Home | Online Library</title>
+		<title>Online Library</title>
 		<meta
 			name="color-scheme"
 			content="light dark"
@@ -23,93 +23,12 @@
 			rel="stylesheet"
 			href="./style/style.css"
 		/>
-		<script
-			type="module"
-			src="./src/theme.ts"
-		></script>
 	</head>
 	<body>
-		<a
-			class="skip-link"
-			href="#main"
-		>
-			Skip to main content
-		</a>
-
-		<header>
-			<p class="logo">
-				<img
-					src="/images/logo.svg"
-					alt=""
-					width="32"
-					height="32"
-				/>
-				Online Library
-			</p>
-			<nav aria-label="Main">
-				<ul>
-					<li>
-						<a
-							href="index.html"
-							aria-current="page"
-						>
-							Home
-						</a>
-					</li>
-					<li><a href="books.html">Books</a></li>
-					<li><a href="add-book.html">Add book</a></li>
-				</ul>
-			</nav>
-			<button
-				type="button"
-				class="theme-toggle"
-				aria-pressed="false"
-			>
-				Dark theme
-			</button>
-		</header>
-
-		<main
-			id="main"
-			tabindex="-1"
-		>
-			<h1>Welcome to Online Library</h1>
-
-			<section aria-labelledby="about-title">
-				<h2 id="about-title">About the project</h2>
-				<p>
-					Online Library is a web application for keeping a collection of books
-					in one place. It helps readers find books, see their details and track
-					what they have read.
-				</p>
-			</section>
-
-			<section aria-labelledby="features-title">
-				<h2 id="features-title">Planned features</h2>
-				<ul>
-					<li>Browse the book catalog</li>
-					<li>Search books by title or author</li>
-					<li>Filter books by genre</li>
-					<li>View book details</li>
-					<li>Add, edit and delete books</li>
-					<li>Mark books as read or unread</li>
-					<li>Sign in to manage the library</li>
-				</ul>
-			</section>
-		</main>
-
-		<aside aria-labelledby="aside-title">
-			<h2 id="aside-title">Genres</h2>
-			<ul>
-				<li>Novel</li>
-				<li>Poetry</li>
-				<li>Science fiction</li>
-				<li>Non-fiction</li>
-			</ul>
-		</aside>
-
-		<footer>
-			<p>Online Library, a web programming course project.</p>
-		</footer>
+		<div id="root"></div>
+		<script
+			type="module"
+			src="/src/main.tsx"
+		></script>
 	</body>
 </html>

@@ -1,0 +1,54 @@
+import { useEffect, useRef } from 'react'
+import { GENRE_LABELS, type Book } from '../types/book'
+
+interface BookModalProps {
+	book: Book | null
+	onClose: () => void
+}
+
+export function BookModal({ book, onClose }: BookModalProps) {
+	const dialogRef = useRef<HTMLDialogElement>(null)
+
+	useEffect(() => {
+		const dialog = dialogRef.current
+		if (!dialog) return
+
+		if (book) {
+			dialog.showModal()
+		} else {
+			dialog.close()
+		}
+	}, [book])
+
+	if (!book) return null
+
+	return (
+		<dialog
+			ref={dialogRef}
+			className="book-dialog"
+			onClose={onClose}
+			onClick={(e) => {
+				if (e.target === dialogRef.current) onClose()
+			}}
+		>
+			{book.cover && (
+				<img src={book.cover} alt={book.coverAlt} width={160} height={240} />
+			)}
+			<h2>{book.title}</h2>
+			<p>
+				{book.author}, {book.year}. {GENRE_LABELS[book.genre]}
+			</p>
+			<p>{book.description}</p>
+			{book.url && (
+				<p>
+					<a href={book.url} target="_blank" rel="noopener noreferrer">
+						More information
+					</a>
+				</p>
+			)}
+			<button type="button" onClick={onClose}>
+				Close
+			</button>
+		</dialog>
+	)
+}
