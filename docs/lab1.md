@@ -35,7 +35,7 @@ git version 2.56.0
 
 Історію комітів показано на рис. 1.
 
-![Історія комітів](images/commits.png)
+<img width="1254" height="679" alt="image" src="https://github.com/user-attachments/assets/2b9e7c3f-bf6b-4225-abe8-6b35616d2292" />
 
 *Рис. 1. Історія комітів*
 
