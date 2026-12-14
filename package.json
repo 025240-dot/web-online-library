@@ -31,8 +31,16 @@
 		"format:check": "prettier --check .",
 		"check": "pnpm run typecheck && pnpm run lint && pnpm run format:check"
 	},
+	"dependencies": {
+		"react": "^19.0.0",
+		"react-dom": "^19.0.0",
+		"react-router-dom": "^7.0.0"
+	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
+		"@types/react": "^19.0.0",
+		"@types/react-dom": "^19.0.0",
+		"@vitejs/plugin-react": "^4.3.0",
 		"eslint": "^10.17.0",
 		"globals": "^17.15.0",
 		"prettier": "^3.10.3",
