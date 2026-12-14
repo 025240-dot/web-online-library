@@ -44,7 +44,7 @@
 
 Усі сторінки було перевірено онлайн-валідатором W3C. Результат перевірки показано на рис. 1.
 
-![Перевірка розмітки](images/validator.png)
+<img width="1829" height="901" alt="image" src="https://github.com/user-attachments/assets/6b45ac66-b58e-44a2-8689-5d768af0b346" />
 
 _Рис. 1. Результат перевірки розмітки_
 
@@ -57,7 +57,7 @@ _Рис. 1. Результат перевірки розмітки_
 Також було виконано автоматичний аудит доступності в Lighthouse. Його результат
 показано на рис. 2.
 
-![Аудит доступності](images/lighthouse.png)
+<img width="1026" height="860" alt="image" src="https://github.com/user-attachments/assets/3d14ee10-8c7b-44bb-93d4-9ce4c33bfcbb" />
 
 _Рис. 2. Результат аудиту доступності_
 
