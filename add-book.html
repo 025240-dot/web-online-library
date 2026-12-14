@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1.0"
+		/>
+		<meta
+			name="description"
+			content="Form for adding a new book to Online Library."
+		/>
+		<title>Add book | Online Library</title>
+		<link
+			rel="stylesheet"
+			href="./style/style.css"
+		/>
+	</head>
+	<body>
+		<a
+			class="skip-link"
+			href="#main"
+		>
+			Skip to main content
+		</a>
+
+		<header>
+			<p class="logo">
+				<img
+					src="images/logo.svg"
+					alt=""
+					width="32"
+					height="32"
+				/>
+				Online Library
+			</p>
+			<nav aria-label="Main">
+				<ul>
+					<li><a href="index.html">Home</a></li>
+					<li><a href="books.html">Books</a></li>
+					<li>
+						<a
+							href="add-book.html"
+							aria-current="page"
+						>
+							Add book
+						</a>
+					</li>
+				</ul>
+			</nav>
+		</header>
+
+		<main
+			id="main"
+			tabindex="-1"
+		>
+			<h1>Add a book</h1>
+			<p>All fields are required unless marked as optional.</p>
+
+			<form
+				action="add-book.html"
+				method="get"
+			>
+				<fieldset>
+					<legend>Book information</legend>
+
+					<label for="title">Title</label>
+					<input
+						type="text"
+						id="title"
+						name="title"
+						required
+						minlength="2"
+						maxlength="150"
+					/>
+
+					<label for="author">Author</label>
+					<input
+						type="text"
+						id="author"
+						name="author"
+						required
+						minlength="2"
+						maxlength="100"
+					/>
+
+					<label for="genre">Genre</label>
+					<select
+						id="genre"
+						name="genre"
+						required
+					>
+						<option value="">Choose a genre</option>
+						<option value="novel">Novel</option>
+						<option value="poetry">Poetry</option>
+						<option value="science-fiction">Science fiction</option>
+						<option value="non-fiction">Non-fiction</option>
+					</select>
+
+					<label for="year">Publication year</label>
+					<input
+						type="number"
+						id="year"
+						name="year"
+						required
+						min="1450"
+						max="2026"
+					/>
+
+					<label for="isbn">ISBN, 13 digits (optional)</label>
+					<input
+						type="text"
+						id="isbn"
+						name="isbn"
+						pattern="[0-9]{13}"
+						inputmode="numeric"
+						title="Enter exactly 13 digits"
+					/>
+				</fieldset>
+
+				<fieldset>
+					<legend>Additional details</legend>
+
+					<label for="cover">Cover image URL (optional)</label>
+					<input
+						type="url"
+						id="cover"
+						name="cover"
+					/>
+
+					<label for="added">Date added</label>
+					<input
+						type="date"
+						id="added"
+						name="added"
+						required
+					/>
+
+					<label for="description">Description</label>
+					<textarea
+						id="description"
+						name="description"
+						rows="5"
+						required
+						minlength="10"
+						maxlength="1000"
+					></textarea>
+
+					<label class="checkbox">
+						<input
+							type="checkbox"
+							id="is-read"
+							name="is-read"
+						/>
+						I have already read this book (optional)
+					</label>
+				</fieldset>
+
+				<button type="submit">Add book</button>
+			</form>
+		</main>
+
+		<footer>
+			<p>Online Library, a web programming course project.</p>
+		</footer>
+	</body>
+</html>
