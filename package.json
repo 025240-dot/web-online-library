@@ -1,0 +1,30 @@
+{
+  "name": "online-library",
+  "version": "1.0.0",
+  "description": "Online Library is a web application for keeping a collection of books in one place",
+  "keywords": [
+    "library",
+    "web"
+  ],
+  "homepage": "https://github.com/025240-dot/web-online-library#readme",
+  "bugs": {
+    "url": "https://github.com/025240-dot/web-online-library/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/025240-dot/web-online-library.git"
+  },
+  "license": "MIT",
+  "author": "Андріїв Ельвіра Олегівна",
+  "type": "esm",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  }
+}
