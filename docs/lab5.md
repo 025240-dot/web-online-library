@@ -50,11 +50,11 @@
 
 Повідомлення показується в блоці `role="status"`, тому екранний читач його озвучує.
 
-| Стан             | Повідомлення                                      | Кнопка «Try again» |
-| ---------------- | ------------------------------------------------- | ------------------ |
-| Очікування       | Loading books...                                  | прихована          |
-| Помилка          | Could not load the books. Please try again.       | показана           |
-| Порожній результат | No books found. Try another search or genre.    | прихована          |
+| Стан               | Повідомлення                                 | Кнопка «Try again» |
+| ------------------ | -------------------------------------------- | ------------------ |
+| Очікування         | Loading books...                             | прихована          |
+| Помилка            | Could not load the books. Please try again.  | показана           |
+| Порожній результат | No books found. Try another search or genre. | прихована          |
 
 Коли дані завантажено, там показано кількість: «Showing 3 of 8 books.»
 
@@ -99,17 +99,17 @@ _Рис. 4. Модальне вікно з деталями книги_
 Обробник кліку стоїть один, на списку карток, а не на кожній кнопці. Картки створюються скриптом заново після кожного фільтра, тому окремі обробники довелося б ставити щоразу. Делегування вирішує це: подія спливає від кнопки до списку.
 
 ```js
-list.addEventListener('click', (event) => {
-	const button = event.target.closest('[data-action="details"]');
+list.addEventListener('click', event => {
+	const button = event.target.closest('[data-action="details"]')
 	if (!button) {
-		return;
+		return
 	}
-	const id = Number(button.closest('.card').dataset.id);
-	const book = books.find((item) => item.id === id);
+	const id = Number(button.closest('.card').dataset.id)
+	const book = books.find(item => item.id === id)
 	if (book) {
-		openDialog(book, button);
+		openDialog(book, button)
 	}
-});
+})
 ```
 
 Метод `closest` знаходить кнопку, навіть якщо клікнули по тексту всередині неї. Якщо клік був не по кнопці, обробник просто виходить. Потрібну книгу знаходжу за `data-id` картки.
