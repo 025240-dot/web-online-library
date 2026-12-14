@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1.0"
+		/>
+		<meta
+			name="description"
+			content="Catalog of books available in Online Library."
+		/>
+		<title>Books | Online Library</title>
+		<link
+			rel="stylesheet"
+			href="./style/style.css"
+		/>
+	</head>
+	<body>
+		<a
+			class="skip-link"
+			href="#main"
+		>
+			Skip to main content
+		</a>
+
+		<header>
+			<p class="logo">
+				<img
+					src="images/logo.svg"
+					alt=""
+					width="32"
+					height="32"
+				/>
+				Online Library
+			</p>
+			<nav aria-label="Main">
+				<ul>
+					<li><a href="index.html">Home</a></li>
+					<li>
+						<a
+							href="books.html"
+							aria-current="page"
+						>
+							Books
+						</a>
+					</li>
+					<li><a href="add-book.html">Add book</a></li>
+				</ul>
+			</nav>
+		</header>
+
+		<main
+			id="main"
+			tabindex="-1"
+		>
+			<h1>Book catalog</h1>
+			<p>
+				Here are the books currently in the library. You can also
+				<a href="add-book.html">add a new one</a>
+				.
+			</p>
+
+			<div class="table-wrapper">
+				<table>
+					<caption>Books in the library</caption>
+					<thead>
+						<tr>
+							<th scope="col">Title</th>
+							<th scope="col">Cover</th>
+							<th scope="col">Author</th>
+							<th scope="col">Genre</th>
+							<th scope="col">Year</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<th scope="row">Kobzar</th>
+							<td>
+								<img
+									src="images/kobzar.jpg"
+									alt="Dark red cover of Kobzar"
+									width="60"
+									height="90"
+								/>
+							</td>
+							<td>Taras Shevchenko</td>
+							<td>Poetry</td>
+							<td>1840</td>
+						</tr>
+						<tr>
+							<th scope="row">Pride and Prejudice</th>
+							<td>
+								<img
+									src="images/pride-and-prejudice.jpg"
+									alt="Green cover of Pride and Prejudice"
+									width="60"
+									height="90"
+								/>
+							</td>
+							<td>Jane Austen</td>
+							<td>Novel</td>
+							<td>1813</td>
+						</tr>
+						<tr>
+							<th scope="row">The Time Machine</th>
+							<td>
+								<img
+									src="images/the-time-machine.jpg"
+									alt="Blue cover of The Time Machine"
+									width="60"
+									height="90"
+								/>
+							</td>
+							<td>H. G. Wells</td>
+							<td>Science fiction</td>
+							<td>1895</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</main>
+
+		<footer>
+			<p>Online Library, a web programming course project.</p>
+		</footer>
+	</body>
+</html>
