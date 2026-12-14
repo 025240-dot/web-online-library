@@ -61,65 +61,88 @@
 				.
 			</p>
 
-			<div class="table-wrapper">
-				<table>
-					<caption>Books in the library</caption>
-					<thead>
-						<tr>
-							<th scope="col">Title</th>
-							<th scope="col">Cover</th>
-							<th scope="col">Author</th>
-							<th scope="col">Genre</th>
-							<th scope="col">Year</th>
-						</tr>
-					</thead>
-					<tbody>
-						<tr>
-							<th scope="row">Kobzar</th>
-							<td>
-								<img
-									src="images/kobzar.jpg"
-									alt="Dark red cover of Kobzar"
-									width="60"
-									height="90"
-								/>
-							</td>
-							<td>Taras Shevchenko</td>
-							<td>Poetry</td>
-							<td>1840</td>
-						</tr>
-						<tr>
-							<th scope="row">Pride and Prejudice</th>
-							<td>
-								<img
-									src="images/pride-and-prejudice.jpg"
-									alt="Green cover of Pride and Prejudice"
-									width="60"
-									height="90"
-								/>
-							</td>
-							<td>Jane Austen</td>
-							<td>Novel</td>
-							<td>1813</td>
-						</tr>
-						<tr>
-							<th scope="row">The Time Machine</th>
-							<td>
-								<img
-									src="images/the-time-machine.jpg"
-									alt="Blue cover of The Time Machine"
-									width="60"
-									height="90"
-								/>
-							</td>
-							<td>H. G. Wells</td>
-							<td>Science fiction</td>
-							<td>1895</td>
-						</tr>
-					</tbody>
-				</table>
-			</div>
+			<ul class="cards">
+				<li class="card">
+					<img
+						src="images/kobzar.jpg"
+						alt="Dark red cover of Kobzar"
+						width="60"
+						height="90"
+					/>
+					<h2>Kobzar</h2>
+					<p>
+						The first collection of poems by Taras Shevchenko, one of the most
+						important books in Ukrainian literature.
+					</p>
+					<div class="card-footer">
+						<p>Taras Shevchenko, 1840. Poetry</p>
+						<a
+							class="card-action"
+							href="https://en.wikipedia.org/wiki/Kobzar_(poetry_collection)"
+						>
+							Read more
+							<span class="visually-hidden">about Kobzar</span>
+						</a>
+					</div>
+				</li>
+				<li class="card">
+					<img
+						src="images/pride-and-prejudice.jpg"
+						alt="Green cover of Pride and Prejudice"
+						width="60"
+						height="90"
+					/>
+					<h2>Pride and Prejudice</h2>
+					<p>
+						A story about Elizabeth Bennet, first impressions and second
+						thoughts.
+					</p>
+					<div class="card-footer">
+						<p>Jane Austen, 1813. Novel</p>
+						<a
+							class="card-action"
+							href="https://en.wikipedia.org/wiki/Pride_and_Prejudice"
+						>
+							Read more
+							<span class="visually-hidden">about Pride and Prejudice</span>
+						</a>
+					</div>
+				</li>
+				<li class="card">
+					<img
+						src="images/the-time-machine.jpg"
+						alt="Blue cover of The Time Machine"
+						width="60"
+						height="90"
+					/>
+					<h2>The Time Machine</h2>
+					<p>
+						A scientist travels far into the future and finds out what has
+						become of humanity.
+					</p>
+					<div class="card-footer">
+						<p>H. G. Wells, 1895. Science fiction</p>
+						<a
+							class="card-action"
+							href="https://en.wikipedia.org/wiki/The_Time_Machine"
+						>
+							Read more
+							<span class="visually-hidden">about The Time Machine</span>
+						</a>
+					</div>
+				</li>
+			</ul>
 		</main>
+
+		<aside aria-labelledby="aside-title">
+			<h2 id="aside-title">Genres</h2>
+			<ul>
+				<li>Novel</li>
+				<li>Poetry</li>
+				<li>Science fiction</li>
+				<li>Non-fiction</li>
+			</ul>
+		</aside>
 
 		<footer>
 			<p>Online Library, a web programming course project.</p>
