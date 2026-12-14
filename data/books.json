@@ -1,0 +1,90 @@
+[
+	{
+		"id": 1,
+		"title": "Kobzar",
+		"author": "Taras Shevchenko",
+		"year": 1840,
+		"genre": "poetry",
+		"description": "The first collection of poems by Taras Shevchenko, one of the most important books in Ukrainian literature.",
+		"cover": "images/kobzar.jpg",
+		"coverAlt": "Dark red cover of Kobzar",
+		"url": "https://en.wikipedia.org/wiki/Kobzar_(poetry_collection)"
+	},
+	{
+		"id": 2,
+		"title": "Pride and Prejudice",
+		"author": "Jane Austen",
+		"year": 1813,
+		"genre": "novel",
+		"description": "A story about Elizabeth Bennet, first impressions and second thoughts.",
+		"cover": "images/pride-and-prejudice.jpg",
+		"coverAlt": "Green cover of Pride and Prejudice",
+		"url": "https://en.wikipedia.org/wiki/Pride_and_Prejudice"
+	},
+	{
+		"id": 3,
+		"title": "The Time Machine",
+		"author": "H. G. Wells",
+		"year": 1895,
+		"genre": "science-fiction",
+		"description": "A scientist travels far into the future and finds out what has become of humanity.",
+		"cover": "images/the-time-machine.jpg",
+		"coverAlt": "Blue cover of The Time Machine",
+		"url": "https://en.wikipedia.org/wiki/The_Time_Machine"
+	},
+	{
+		"id": 4,
+		"title": "The Great Gatsby",
+		"author": "F. Scott Fitzgerald",
+		"year": 1925,
+		"genre": "novel",
+		"description": "A summer on Long Island, a mysterious millionaire and a dream that cannot come true.",
+		"cover": null,
+		"coverAlt": "",
+		"url": "https://en.wikipedia.org/wiki/The_Great_Gatsby"
+	},
+	{
+		"id": 5,
+		"title": "Leaves of Grass",
+		"author": "Walt Whitman",
+		"year": 1855,
+		"genre": "poetry",
+		"description": "A collection of poems that celebrates nature, people and everyday life.",
+		"cover": null,
+		"coverAlt": "",
+		"url": "https://en.wikipedia.org/wiki/Leaves_of_Grass"
+	},
+	{
+		"id": 6,
+		"title": "Dune",
+		"author": "Frank Herbert",
+		"year": 1965,
+		"genre": "science-fiction",
+		"description": "A young heir fights for control of a desert planet that produces the most valuable substance in the universe.",
+		"cover": null,
+		"coverAlt": "",
+		"url": "https://en.wikipedia.org/wiki/Dune_(novel)"
+	},
+	{
+		"id": 7,
+		"title": "A Brief History of Time",
+		"author": "Stephen Hawking",
+		"year": 1988,
+		"genre": "non-fiction",
+		"description": "A simple introduction to black holes, the Big Bang and the nature of time.",
+		"cover": null,
+		"coverAlt": "",
+		"url": "https://en.wikipedia.org/wiki/A_Brief_History_of_Time"
+	},
+	{
+		"id": 8,
+		"title": "Sapiens",
+		"author": "Yuval Noah Harari",
+		"year": 2011,
+		"genre": "non-fiction",
+		"description": "A short history of humankind, from the first people to the modern world.",
+		"cover": null,
+		"coverAlt": "",
+		"url": "https://en.wikipedia.org/wiki/Sapiens:_A_Brief_History_of_Humankind"
+	}
+]
