@@ -10,25 +10,63 @@
 			name="description"
 			content="Online Library: a web application for browsing and managing a collection of books."
 		/>
-		<link rel="stylesheet" href="./style/style.css">
-		<title>Online Library</title>
+		<title>Home | Online Library</title>
+		<link
+			rel="stylesheet"
+			href="./style/style.css"
+		/>
 	</head>
 	<body>
+		<a
+			class="skip-link"
+			href="#main"
+		>
+			Skip to main content
+		</a>
+
 		<header>
-			<h1>Online Library</h1>
+			<p class="logo">
+				<img
+					src="images/logo.svg"
+					alt=""
+					width="32"
+					height="32"
+				/>
+				Online Library
+			</p>
+			<nav aria-label="Main">
+				<ul>
+					<li>
+						<a
+							href="index.html"
+							aria-current="page"
+						>
+							Home
+						</a>
+					</li>
+					<li><a href="books.html">Books</a></li>
+					<li><a href="add-book.html">Add book</a></li>
+				</ul>
+			</nav>
 		</header>
 
-		<main>
-			<section>
-				<h2>About the project</h2>
+		<main
+			id="main"
+			tabindex="-1"
+		>
+			<h1>Welcome to Online Library</h1>
+
+			<section aria-labelledby="about-title">
+				<h2 id="about-title">About the project</h2>
 				<p>
 					Online Library is a web application for keeping a collection of books
-					in one place.
+					in one place. It helps readers find books, see their details and track
+					what they have read.
 				</p>
 			</section>
 
-			<section>
-				<h2>Planned features</h2>
+			<section aria-labelledby="features-title">
+				<h2 id="features-title">Planned features</h2>
 				<ul>
 					<li>Browse the book catalog</li>
 					<li>Search books by title or author</li>
@@ -40,5 +78,9 @@
 				</ul>
 			</section>
 		</main>
+
+		<footer>
+			<p>Online Library, a web programming course project.</p>
+		</footer>
 	</body>
 </html>
