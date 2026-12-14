@@ -202,6 +202,36 @@ button:active,
 	transform: translateY(var(--press-offset));
 }
 
+.theme-toggle {
+	margin-top: 0;
+}
+
+.filters {
+	display: grid;
+	grid-template-columns: repeat(
+		auto-fit,
+		minmax(min(100%, var(--card-min-width)), 1fr)
+	);
+	gap: var(--space-sm);
+	margin-top: var(--space-md);
+}
+
+.filters label {
+	margin-top: 0;
+}
+
+.status {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-sm);
+	margin-top: var(--space-md);
+}
+
+.status button {
+	margin-top: 0;
+}
+
 .cards {
 	display: grid;
 	grid-template-columns: repeat(
@@ -250,6 +280,28 @@ button:active,
 	color: var(--color-on-accent);
 	background: var(--color-accent);
 	text-decoration: none;
+}
+
+dialog {
+	/* The global reset removes the automatic centering of dialog */
+	width: min(var(--dialog-width), 100% - 2 * var(--space-sm));
+	margin: auto;
+	border: var(--border-width) solid var(--color-accent);
+	border-radius: var(--radius);
+	color: var(--color-text);
+	background: var(--color-surface);
+}
+
+dialog::backdrop {
+	background: var(--color-backdrop);
+}
+
+.dialog-body {
+	padding: var(--space-md);
+}
+
+.dialog-body > * + * {
+	margin-top: var(--space-xs);
 }
 
 .visually-hidden {

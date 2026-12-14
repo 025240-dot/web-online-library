@@ -6,7 +6,9 @@
  * 2. semantic  - tokens named by purpose (--color-text, --color-accent, ...);
  * 3. components in style.css use only semantic tokens.
  *
- * The dark theme overrides only the semantic colour tokens.
+ * Light and dark values of a semantic colour are written side by side with
+ * light-dark(). The active theme is chosen by color-scheme: it follows the
+ * system by default, and data-theme on <html> (set by js/theme.js) overrides it.
  */
 
 :root {
@@ -36,18 +38,20 @@
 	--red-400: hsl(5 90% 66%);
 	--red-600: hsl(5 78% 40%);
 
-	/* Semantic colours (light theme) */
-	--color-bg: var(--neutral-50);
-	--color-surface: var(--neutral-0);
-	--color-text: var(--neutral-800);
-	--color-text-muted: var(--neutral-600);
-	--color-border: var(--neutral-500);
-	--color-accent: var(--brand-600);
-	--color-accent-hover: var(--brand-700);
-	--color-on-accent: var(--neutral-0);
-	--color-error: var(--red-600);
+	/* Semantic colours: light-dark(light theme, dark theme) */
+	--color-bg: light-dark(var(--neutral-50), var(--neutral-900));
+	--color-surface: light-dark(var(--neutral-0), var(--neutral-800));
+	--color-text: light-dark(var(--neutral-800), var(--neutral-100));
+	--color-text-muted: light-dark(var(--neutral-600), var(--neutral-300));
+	--color-border: light-dark(var(--neutral-500), var(--neutral-400));
+	--color-accent: light-dark(var(--brand-600), var(--brand-300));
+	--color-accent-hover: light-dark(var(--brand-700), var(--brand-200));
+	--color-on-accent: light-dark(var(--neutral-0), var(--neutral-900));
+	--color-error: light-dark(var(--red-600), var(--red-400));
+	--color-backdrop: hsl(0 0% 0% / 0.6);
 
-	--shadow-surface: 0 0.0625rem 0.25rem hsl(var(--hue-brand) 30% 10% / 0.15);
+	--shadow-surface: 0 0.0625rem 0.25rem
+		light-dark(hsl(var(--hue-brand) 30% 10% / 0.15), hsl(0 0% 0% / 0.6));
 
 	/* Spacing */
 	--space-xs: 0.5rem;
@@ -65,6 +69,7 @@
 	--layout-width: 64rem;
 	--sidebar-width: 14rem;
 	--card-min-width: 12rem;
+	--dialog-width: 32rem;
 
 	/* Typography */
 	--font-family-base: system-ui, sans-serif;
@@ -79,18 +84,11 @@
 	--measure: 65ch;
 }
 
-@media (prefers-color-scheme: dark) {
-	:root {
-		--color-bg: var(--neutral-900);
-		--color-surface: var(--neutral-800);
-		--color-text: var(--neutral-100);
-		--color-text-muted: var(--neutral-300);
-		--color-border: var(--neutral-400);
-		--color-accent: var(--brand-300);
-		--color-accent-hover: var(--brand-200);
-		--color-on-accent: var(--neutral-900);
-		--color-error: var(--red-400);
+/* Manual theme choice made with the toggle button */
+:root[data-theme='light'] {
+	color-scheme: light;
+}
 
-		--shadow-surface: 0 0.0625rem 0.25rem hsl(0 0% 0% / 0.6);
-	}
+:root[data-theme='dark'] {
+	color-scheme: dark;
 }
