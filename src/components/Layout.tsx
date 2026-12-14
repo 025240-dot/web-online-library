@@ -4,11 +4,17 @@ import { Header } from './Header'
 export function Layout() {
 	return (
 		<>
-			<a className="skip-link" href="#main">
+			<a
+				className="skip-link"
+				href="#main"
+			>
 				Skip to main content
 			</a>
 			<Header />
-			<main id="main" tabIndex={-1}>
+			<main
+				id="main"
+				tabIndex={-1}
+			>
 				<Outlet />
 			</main>
 			<footer>

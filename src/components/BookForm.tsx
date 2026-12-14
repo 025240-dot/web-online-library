@@ -56,7 +56,7 @@ export function BookForm({ onSubmit }: BookFormProps) {
 		e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
 	) => {
 		const { name, value } = e.target
-		setValues((prev) => ({ ...prev, [name]: value }))
+		setValues(prev => ({ ...prev, [name]: value }))
 	}
 
 	const handleSubmit = (e: FormEvent) => {
@@ -71,9 +71,16 @@ export function BookForm({ onSubmit }: BookFormProps) {
 	}
 
 	return (
-		<form className="book-form" onSubmit={handleSubmit} noValidate>
+		<form
+			className="book-form"
+			onSubmit={handleSubmit}
+			noValidate
+		>
 			{submitted && (
-				<p role="status" className="form-success">
+				<p
+					role="status"
+					className="form-success"
+				>
 					Book added successfully (client-side only for now).
 				</p>
 			)}
@@ -88,7 +95,11 @@ export function BookForm({ onSubmit }: BookFormProps) {
 					aria-describedby={errors.title ? 'error-title' : undefined}
 				/>
 				{errors.title && (
-					<span id="error-title" className="field-error" role="alert">
+					<span
+						id="error-title"
+						className="field-error"
+						role="alert"
+					>
 						{errors.title}
 					</span>
 				)}
@@ -103,7 +114,10 @@ export function BookForm({ onSubmit }: BookFormProps) {
 					aria-invalid={Boolean(errors.author)}
 				/>
 				{errors.author && (
-					<span className="field-error" role="alert">
+					<span
+						className="field-error"
+						role="alert"
+					>
 						{errors.author}
 					</span>
 				)}
@@ -119,7 +133,10 @@ export function BookForm({ onSubmit }: BookFormProps) {
 					aria-invalid={Boolean(errors.year)}
 				/>
 				{errors.year && (
-					<span className="field-error" role="alert">
+					<span
+						className="field-error"
+						role="alert"
+					>
 						{errors.year}
 					</span>
 				)}
@@ -134,14 +151,20 @@ export function BookForm({ onSubmit }: BookFormProps) {
 					aria-invalid={Boolean(errors.genre)}
 				>
 					<option value="">Select genre</option>
-					{(Object.keys(GENRE_LABELS) as Genre[]).map((g) => (
-						<option key={g} value={g}>
+					{(Object.keys(GENRE_LABELS) as Genre[]).map(g => (
+						<option
+							key={g}
+							value={g}
+						>
 							{GENRE_LABELS[g]}
 						</option>
 					))}
 				</select>
 				{errors.genre && (
-					<span className="field-error" role="alert">
+					<span
+						className="field-error"
+						role="alert"
+					>
 						{errors.genre}
 					</span>
 				)}
@@ -157,7 +180,10 @@ export function BookForm({ onSubmit }: BookFormProps) {
 					aria-invalid={Boolean(errors.description)}
 				/>
 				{errors.description && (
-					<span className="field-error" role="alert">
+					<span
+						className="field-error"
+						role="alert"
+					>
 						{errors.description}
 					</span>
 				)}

@@ -35,7 +35,7 @@ export function Header() {
 	}, [theme])
 
 	const toggleTheme = () => {
-		setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
+		setTheme(prev => (prev === 'dark' ? 'light' : 'dark'))
 	}
 
 	return (
@@ -52,7 +52,10 @@ export function Header() {
 			<nav aria-label="Main">
 				<ul>
 					<li>
-						<NavLink to="/" end>
+						<NavLink
+							to="/"
+							end
+						>
 							Home
 						</NavLink>
 					</li>

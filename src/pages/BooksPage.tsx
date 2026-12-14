@@ -44,7 +44,7 @@ export function BooksPage() {
 	const filteredBooks = useMemo(() => {
 		if (state.status !== 'success') return []
 		const query = search.trim().toLowerCase()
-		return state.data.filter((book) => {
+		return state.data.filter(book => {
 			const matchesSearch =
 				!query ||
 				book.title.toLowerCase().includes(query) ||
@@ -62,7 +62,10 @@ export function BooksPage() {
 		return (
 			<div role="alert">
 				<p>Failed to load books.</p>
-				<button type="button" onClick={() => window.location.reload()}>
+				<button
+					type="button"
+					onClick={() => window.location.reload()}
+				>
 					Try again
 				</button>
 			</div>
@@ -79,7 +82,10 @@ export function BooksPage() {
 				onGenreChange={setGenre}
 				onOpenBook={setSelectedBook}
 			/>
-			<BookModal book={selectedBook} onClose={() => setSelectedBook(null)} />
+			<BookModal
+				book={selectedBook}
+				onClose={() => setSelectedBook(null)}
+			/>
 		</>
 	)
 }

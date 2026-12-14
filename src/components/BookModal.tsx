@@ -27,12 +27,17 @@ export function BookModal({ book, onClose }: BookModalProps) {
 			ref={dialogRef}
 			className="book-dialog"
 			onClose={onClose}
-			onClick={(e) => {
+			onClick={e => {
 				if (e.target === dialogRef.current) onClose()
 			}}
 		>
 			{book.cover && (
-				<img src={book.cover} alt={book.coverAlt} width={160} height={240} />
+				<img
+					src={book.cover}
+					alt={book.coverAlt}
+					width={160}
+					height={240}
+				/>
 			)}
 			<h2>{book.title}</h2>
 			<p>
@@ -41,12 +46,19 @@ export function BookModal({ book, onClose }: BookModalProps) {
 			<p>{book.description}</p>
 			{book.url && (
 				<p>
-					<a href={book.url} target="_blank" rel="noopener noreferrer">
+					<a
+						href={book.url}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
 						More information
 					</a>
 				</p>
 			)}
-			<button type="button" onClick={onClose}>
+			<button
+				type="button"
+				onClick={onClose}
+			>
 				Close
 			</button>
 		</dialog>

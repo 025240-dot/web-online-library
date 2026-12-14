@@ -22,13 +22,16 @@ export function BookList({
 		<section aria-labelledby="catalog-title">
 			<h2 id="catalog-title">Book catalog</h2>
 
-			<form className="filters" onSubmit={(e) => e.preventDefault()}>
+			<form
+				className="filters"
+				onSubmit={e => e.preventDefault()}
+			>
 				<label>
 					Search
 					<input
 						type="search"
 						value={search}
-						onChange={(e) => onSearchChange(e.target.value)}
+						onChange={e => onSearchChange(e.target.value)}
 						placeholder="Title or author"
 					/>
 				</label>
@@ -37,11 +40,14 @@ export function BookList({
 					Genre
 					<select
 						value={genre}
-						onChange={(e) => onGenreChange(e.target.value as Genre | '')}
+						onChange={e => onGenreChange(e.target.value as Genre | '')}
 					>
 						<option value="">All genres</option>
-						{(Object.keys(GENRE_LABELS) as Genre[]).map((g) => (
-							<option key={g} value={g}>
+						{(Object.keys(GENRE_LABELS) as Genre[]).map(g => (
+							<option
+								key={g}
+								value={g}
+							>
 								{GENRE_LABELS[g]}
 							</option>
 						))}
@@ -53,8 +59,12 @@ export function BookList({
 				<p>No books match the current filters.</p>
 			) : (
 				<ul className="book-list">
-					{books.map((book) => (
-						<BookCard key={book.id} book={book} onOpen={onOpenBook} />
+					{books.map(book => (
+						<BookCard
+							key={book.id}
+							book={book}
+							onOpen={onOpenBook}
+						/>
 					))}
 				</ul>
 			)}
