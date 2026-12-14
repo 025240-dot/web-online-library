@@ -1,0 +1,34 @@
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+
+	--accent: #c800de;
+	--dark: #1f2933;
+	--light: #f7f7f5;
+}
+
+body {
+	max-width: 40rem;
+	margin: 0 auto;
+	padding: 2rem 1rem;
+	font-family: system-ui, sans-serif;
+	line-height: 1.6;
+	color: var(--dark);
+	background: var(--light);
+}
+
+header {
+	border-bottom: 2px solid var(--accent);
+}
+
+h1,
+h2 {
+	line-height: 1.2;
+	color: var(--accent);
+}
+
+section {
+	padding: 1rem 1.5rem;
+	border-radius: 0.5rem;
+}
