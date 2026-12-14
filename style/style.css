@@ -1,34 +1,145 @@
+:root {
+	--color-accent: #c800de;
+	--color-text: #1f2933;
+	--color-bg: #f7f7f5;
+	--color-surface: #fff;
+	--color-border: #6b7280;
+
+	--space-xs: 0.5rem;
+	--space-sm: 1rem;
+	--space-md: 1.5rem;
+	--space-lg: 2rem;
+}
+
 *,
 *::before,
 *::after {
 	box-sizing: border-box;
-
-	--accent: #c800de;
-	--dark: #1f2933;
-	--light: #f7f7f5;
 }
 
 body {
 	max-width: 40rem;
 	margin: 0 auto;
-	padding: 2rem 1rem;
+	padding: var(--space-lg) var(--space-sm);
 	font-family: system-ui, sans-serif;
 	line-height: 1.6;
-	color: var(--dark);
-	background: var(--light);
+	color: var(--color-text);
+	background: var(--color-bg);
 }
 
 header {
-	border-bottom: 2px solid var(--accent);
+	border-bottom: 0.125rem solid var(--color-accent);
 }
 
 h1,
 h2 {
 	line-height: 1.2;
-	color: var(--accent);
+	color: var(--color-accent);
 }
 
-section {
-	padding: 1rem 1.5rem;
+a {
+	color: var(--color-accent);
+}
+
+:focus-visible {
+	outline: 0.125rem solid var(--color-accent);
+	outline-offset: 0.125rem;
+}
+
+.skip-link {
+	position: absolute;
+	left: -100vw;
+}
+
+.skip-link:focus {
+	left: var(--space-sm);
+	top: var(--space-xs);
+}
+
+.logo {
+	display: flex;
+	align-items: center;
+	gap: var(--space-xs);
+	font-weight: 700;
+}
+
+nav ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-sm);
+	padding: 0;
+	list-style: none;
+}
+
+nav [aria-current='page'] {
+	font-weight: 700;
+}
+
+section,
+fieldset {
+	margin: var(--space-md) 0 0;
+	padding: var(--space-sm) var(--space-md);
 	border-radius: 0.5rem;
+	background: var(--color-surface);
+}
+
+fieldset {
+	border: 0.125rem solid var(--color-border);
+}
+
+label {
+	display: block;
+	margin-top: var(--space-sm);
+}
+
+input,
+select,
+textarea,
+button {
+	font: inherit;
+}
+
+input:not([type='checkbox']),
+select,
+textarea {
+	width: 100%;
+	padding: var(--space-xs);
+	border: 0.125rem solid var(--color-border);
+	border-radius: 0.5rem;
+}
+
+button {
+	margin-top: var(--space-md);
+	padding: var(--space-xs) var(--space-md);
+	border: 0;
+	border-radius: 0.5rem;
+	color: var(--color-surface);
+	background: var(--color-accent);
+	cursor: pointer;
+}
+
+.table-wrapper {
+	overflow-x: auto;
+}
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+	background: var(--color-surface);
+}
+
+caption {
+	text-align: left;
+	font-weight: 700;
+}
+
+th,
+td {
+	padding: var(--space-xs);
+	border: 0.125rem solid var(--color-border);
+	text-align: left;
+}
+
+footer {
+	margin-top: var(--space-lg);
 }
