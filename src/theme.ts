@@ -1,19 +1,27 @@
+import { getElement } from './dom'
+
+type Theme = 'light' | 'dark'
+
 const STORAGE_KEY = 'theme'
 const root = document.documentElement
-const toggle = document.querySelector('.theme-toggle')
+const toggle = getElement('.theme-toggle', HTMLButtonElement)
 const systemTheme = window.matchMedia('(prefers-color-scheme: dark)')
 
-function readSavedTheme() {
+function isTheme(value: unknown): value is Theme {
+	return value === 'light' || value === 'dark'
+}
+
+function readSavedTheme(): Theme | null {
 	try {
 		const saved = localStorage.getItem(STORAGE_KEY)
-		return saved === 'light' || saved === 'dark' ? saved : null
+		return isTheme(saved) ? saved : null
 	} catch {
 		// Storage can be blocked by browser settings
 		return null
 	}
 }
 
-function saveTheme(theme) {
+function saveTheme(theme: Theme): void {
 	try {
 		localStorage.setItem(STORAGE_KEY, theme)
 	} catch {
@@ -21,11 +29,11 @@ function saveTheme(theme) {
 	}
 }
 
-function getSystemTheme() {
+function getSystemTheme(): Theme {
 	return systemTheme.matches ? 'dark' : 'light'
 }
 
-function applyTheme(theme) {
+function applyTheme(theme: Theme): void {
 	root.dataset.theme = theme
 	toggle.setAttribute('aria-pressed', String(theme === 'dark'))
 }
@@ -33,7 +41,7 @@ function applyTheme(theme) {
 applyTheme(readSavedTheme() ?? getSystemTheme())
 
 toggle.addEventListener('click', () => {
-	const next = root.dataset.theme === 'dark' ? 'light' : 'dark'
+	const next: Theme = root.dataset.theme === 'dark' ? 'light' : 'dark'
 	applyTheme(next)
 	saveTheme(next)
 })

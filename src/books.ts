@@ -1,36 +1,39 @@
-const DATA_URL = 'data/books.json'
+import { getElement } from './dom'
+import { GENRE_LABELS, type Book } from './types/book'
+import type { LoadState } from './types/state'
+import { parseBooks } from './validation/books'
 
-const GENRE_LABELS = {
-	novel: 'Novel',
-	poetry: 'Poetry',
-	'science-fiction': 'Science fiction',
-	'non-fiction': 'Non-fiction'
-}
+const DATA_URL = `${import.meta.env.BASE_URL}data/books.json`
 
-const filtersForm = document.querySelector('#filters')
-const searchInput = document.querySelector('#search')
-const genreSelect = document.querySelector('#genre-filter')
-const statusBox = document.querySelector('#status')
-const statusText = document.querySelector('#status-text')
-const retryButton = document.querySelector('#retry')
-const list = document.querySelector('#book-list')
+const filtersForm = getElement('#filters', HTMLFormElement)
+const searchInput = getElement('#search', HTMLInputElement)
+const genreSelect = getElement('#genre-filter', HTMLSelectElement)
+const statusText = getElement('#status-text', HTMLParagraphElement)
+const retryButton = getElement('#retry', HTMLButtonElement)
+const list = getElement('#book-list', HTMLUListElement)
 
-const dialog = document.querySelector('#book-dialog')
-const dialogCover = document.querySelector('#dialog-cover')
-const dialogTitle = document.querySelector('#dialog-title')
-const dialogMeta = document.querySelector('#dialog-meta')
-const dialogDescription = document.querySelector('#dialog-description')
-const dialogLink = document.querySelector('#dialog-link')
-const dialogClose = document.querySelector('#dialog-close')
+const dialog = getElement('#book-dialog', HTMLDialogElement)
+const dialogCover = getElement('#dialog-cover', HTMLImageElement)
+const dialogTitle = getElement('#dialog-title', HTMLHeadingElement)
+const dialogMeta = getElement('#dialog-meta', HTMLParagraphElement)
+const dialogDescription = getElement(
+	'#dialog-description',
+	HTMLParagraphElement
+)
+const dialogLink = getElement('#dialog-link', HTMLAnchorElement)
+const dialogClose = getElement('#dialog-close', HTMLButtonElement)
 
-let books = []
-let isLoaded = false
-let loadController = null
-let dialogOpener = null
+let state: LoadState<Book[]> = { status: 'loading' }
+let loadController: AbortController | null = null
+let dialogOpener: HTMLElement | null = null
 
 /* ---------- Helpers ---------- */
 
-function createElement(tag, className, text) {
+function createElement<K extends keyof HTMLElementTagNameMap>(
+	tag: K,
+	className = '',
+	text = ''
+): HTMLElementTagNameMap[K] {
 	const element = document.createElement(tag)
 	if (className) {
 		element.className = className
@@ -41,13 +44,12 @@ function createElement(tag, className, text) {
 	return element
 }
 
-function describeBook(book) {
-	const genre = GENRE_LABELS[book.genre] ?? book.genre
-	return `${book.author}, ${book.year}. ${genre}`
+function describeBook(book: Book): string {
+	return `${book.author}, ${book.year}. ${GENRE_LABELS[book.genre]}`
 }
 
 // Only web links are allowed, so data cannot inject a javascript: link
-function isWebUrl(value) {
+function isWebUrl(value: string): boolean {
 	try {
 		const { protocol } = new URL(value)
 		return protocol === 'https:' || protocol === 'http:'
@@ -58,16 +60,16 @@ function isWebUrl(value) {
 
 /* ---------- Status messages ---------- */
 
-function showStatus(message, canRetry = false) {
+function showStatus(message: string, canRetry = false): void {
 	statusText.textContent = message
 	retryButton.hidden = !canRetry
 }
 
 /* ---------- Cards ---------- */
 
-function createCard(book) {
+function createCard(book: Book): HTMLLIElement {
 	const card = createElement('li', 'card')
-	card.dataset.id = book.id
+	card.dataset.id = String(book.id)
 
 	if (book.cover) {
 		const cover = createElement('img')
@@ -95,7 +97,7 @@ function createCard(book) {
 	return card
 }
 
-function getVisibleBooks() {
+function getVisibleBooks(books: Book[]): Book[] {
 	const query = searchInput.value.trim().toLowerCase()
 	const genre = genreSelect.value
 
@@ -108,27 +110,37 @@ function getVisibleBooks() {
 	})
 }
 
-function render() {
-	const visible = getVisibleBooks()
-	list.replaceChildren(...visible.map(createCard))
-
-	if (visible.length === 0) {
-		showStatus('No books found. Try another search or genre.')
-	} else {
-		showStatus(`Showing ${visible.length} of ${books.length} books.`)
+function render(): void {
+	switch (state.status) {
+		case 'loading':
+			list.replaceChildren()
+			showStatus('Loading books...')
+			break
+		case 'error':
+			list.replaceChildren()
+			showStatus('Could not load the books. Please try again.', true)
+			break
+		case 'success': {
+			const visible = getVisibleBooks(state.data)
+			list.replaceChildren(...visible.map(createCard))
+			showStatus(
+				visible.length === 0
+					? 'No books found. Try another search or genre.'
+					: `Showing ${visible.length} of ${state.data.length} books.`
+			)
+			break
+		}
 	}
 }
 
 /* ---------- Loading data ---------- */
 
-async function loadBooks() {
+async function loadBooks(): Promise<void> {
 	// A new request cancels the previous one that is still running
 	loadController?.abort()
 	loadController = new AbortController()
-	isLoaded = false
-
-	list.replaceChildren()
-	showStatus('Loading books...')
+	state = { status: 'loading' }
+	render()
 
 	try {
 		const response = await fetch(DATA_URL, { signal: loadController.signal })
@@ -136,25 +148,23 @@ async function loadBooks() {
 		if (!response.ok) {
 			throw new Error(`Server answered with status ${response.status}`)
 		}
-		const data = await response.json()
-		if (!Array.isArray(data)) {
-			throw new Error('Unexpected data format')
-		}
-		books = data
-		isLoaded = true
-		render()
+		// The data is unknown until parseBooks has checked it
+		const data: unknown = await response.json()
+		state = { status: 'success', data: parseBooks(data) }
 	} catch (error) {
-		if (error.name === 'AbortError') {
+		if (error instanceof DOMException && error.name === 'AbortError') {
 			return
 		}
 		console.error(error)
-		showStatus('Could not load the books. Please try again.', true)
+		state = { status: 'error' }
 	}
+
+	render()
 }
 
 /* ---------- Dialog ---------- */
 
-function openDialog(book, opener) {
+function openDialog(book: Book, opener: HTMLElement): void {
 	dialogOpener = opener
 
 	dialogTitle.textContent = book.title
@@ -179,12 +189,17 @@ function openDialog(book, opener) {
 
 // One handler on the list serves all cards, even ones created later
 list.addEventListener('click', event => {
-	const button = event.target.closest('[data-action="details"]')
+	if (state.status !== 'success' || !(event.target instanceof Element)) {
+		return
+	}
+	const button = event.target.closest<HTMLButtonElement>(
+		'[data-action="details"]'
+	)
 	if (!button) {
 		return
 	}
-	const id = Number(button.closest('.card').dataset.id)
-	const book = books.find(item => item.id === id)
+	const id = Number(button.closest<HTMLElement>('.card')?.dataset.id)
+	const book = state.data.find(item => item.id === id)
 	if (book) {
 		openDialog(book, button)
 	}
@@ -192,14 +207,11 @@ list.addEventListener('click', event => {
 
 // The form has two controls, so one listener handles both
 filtersForm.addEventListener('input', () => {
-	// While loading or after an error there is nothing to filter yet
-	if (isLoaded) {
-		render()
-	}
+	render()
 })
 filtersForm.addEventListener('submit', event => event.preventDefault())
 
-retryButton.addEventListener('click', loadBooks)
+retryButton.addEventListener('click', () => void loadBooks())
 
 dialogClose.addEventListener('click', () => dialog.close())
 
@@ -216,4 +228,4 @@ dialog.addEventListener('close', () => {
 	dialogOpener = null
 })
 
-loadBooks()
+void loadBooks()
