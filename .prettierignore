@@ -1,2 +1,7 @@
-dist
+.vercel
+server/.vercel
 pnpm-lock.yaml
+server/pnpm-lock.yaml
+dist
+server/dist
+server/public

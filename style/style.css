@@ -23,6 +23,7 @@ body {
 		'header header'
 		'main aside'
 		'footer footer';
+	align-content: start;
 	gap: var(--space-layout);
 	max-width: var(--layout-width);
 	min-height: 100vh;
@@ -272,8 +273,26 @@ button:active,
 	outline: var(--border-width) solid var(--color-accent);
 }
 
+/* Keeps the catalog layout stable while the first request is in flight */
+.card-skeleton {
+	min-height: 18rem;
+	background: var(--color-surface);
+	opacity: 0.6;
+}
+
 .card h2 {
 	margin-bottom: 0;
+}
+
+/* Keep the intrinsic aspect ratio: covers have slightly different proportions */
+.card img,
+.dialog-body img {
+	width: auto;
+	height: 5.625rem;
+}
+
+article.card > img {
+	height: 11.25rem;
 }
 
 article.card {
@@ -328,6 +347,60 @@ dialog::backdrop {
 	overflow: hidden;
 	clip-path: inset(50%);
 	white-space: nowrap;
+}
+
+.header-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-sm);
+}
+
+.auth-user {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-xs);
+	font-size: var(--font-size-sm);
+	color: var(--color-text-muted);
+}
+
+.link-button {
+	padding: 0;
+	border: 0;
+	color: var(--color-accent);
+	background: none;
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+.sign-in {
+	padding: var(--space-xs) var(--space-sm);
+	border-radius: var(--radius);
+	color: var(--color-on-accent);
+	background: var(--color-accent);
+	text-decoration: none;
+}
+
+.auth {
+	max-width: 28rem;
+}
+
+.auth-form {
+	display: grid;
+	gap: var(--space-sm);
+	margin-top: var(--space-md);
+}
+
+.auth-form label {
+	display: grid;
+	gap: var(--space-xs);
+}
+
+.auth-hint {
+	margin-top: var(--space-md);
+	font-size: var(--font-size-sm);
+	color: var(--color-text-muted);
 }
 
 footer {

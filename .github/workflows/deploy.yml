@@ -30,7 +30,7 @@ jobs:
       - run: pnpm run check
       - run: pnpm run build
         env:
-          VITE_API_URL: ${{ vars.VITE_API_URL }}
+          VITE_API_URL: ${{ vars.VITE_API_URL || 'https://web-online-library-api.vercel.app/api/v1' }}
       # GitHub Pages serves 404.html for /books and other client routes
       - run: cp dist/index.html dist/404.html
       - uses: actions/upload-pages-artifact@v3
