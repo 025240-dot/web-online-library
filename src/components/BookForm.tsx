@@ -1,7 +1,7 @@
 import { useState, type FormEvent, type ChangeEvent } from 'react'
 import { GENRE_LABELS, type Genre } from '../types/book'
 
-interface FormValues {
+export interface FormValues {
 	title: string
 	author: string
 	year: string
@@ -44,13 +44,15 @@ function validate(values: FormValues): FormErrors {
 }
 
 interface BookFormProps {
-	onSubmit?: (values: FormValues) => void
+	onSubmit: (values: FormValues) => Promise<void>
 }
 
 export function BookForm({ onSubmit }: BookFormProps) {
 	const [values, setValues] = useState<FormValues>(initialValues)
 	const [errors, setErrors] = useState<FormErrors>({})
-	const [submitted, setSubmitted] = useState(false)
+	const [status, setStatus] = useState<'idle' | 'saving' | 'saved' | 'failed'>(
+		'idle'
+	)
 
 	const handleChange = (
 		e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
@@ -59,14 +61,20 @@ export function BookForm({ onSubmit }: BookFormProps) {
 		setValues(prev => ({ ...prev, [name]: value }))
 	}
 
-	const handleSubmit = (e: FormEvent) => {
+	const handleSubmit = async (e: FormEvent) => {
 		e.preventDefault()
 		const nextErrors = validate(values)
 		setErrors(nextErrors)
-		if (Object.keys(nextErrors).length === 0) {
-			setSubmitted(true)
-			onSubmit?.(values)
+		if (Object.keys(nextErrors).length > 0) return
+
+		setStatus('saving')
+		try {
+			await onSubmit(values)
 			setValues(initialValues)
+			setStatus('saved')
+		} catch (error) {
+			console.error(error)
+			setStatus('failed')
 		}
 	}
 
@@ -76,12 +84,20 @@ export function BookForm({ onSubmit }: BookFormProps) {
 			onSubmit={handleSubmit}
 			noValidate
 		>
-			{submitted && (
+			{status === 'saved' && (
 				<p
 					role="status"
 					className="form-success"
 				>
-					Book added successfully (client-side only for now).
+					Book added successfully.
+				</p>
+			)}
+			{status === 'failed' && (
+				<p
+					role="alert"
+					className="field-error"
+				>
+					Could not save the book. Please try again.
 				</p>
 			)}
 
@@ -189,7 +205,12 @@ export function BookForm({ onSubmit }: BookFormProps) {
 				)}
 			</label>
 
-			<button type="submit">Add book</button>
+			<button
+				type="submit"
+				disabled={status === 'saving'}
+			>
+				Add book
+			</button>
 		</form>
 	)
 }

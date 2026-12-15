@@ -35,3 +35,10 @@ export function parseBooks(data: unknown): Book[] {
 		return item
 	})
 }
+
+export function parseBook(data: unknown): Book {
+	if (!isBook(data)) {
+		throw new Error('Invalid book data')
+	}
+	return data
+}

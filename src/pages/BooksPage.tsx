@@ -1,11 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
+import { fetchBooks } from '../api/books'
 import { BookList } from '../components/BookList'
 import { BookModal } from '../components/BookModal'
 import type { Book, Genre } from '../types/book'
 import type { LoadState } from '../types/state'
-import { parseBooks } from '../validation/books'
-
-const DATA_URL = `${import.meta.env.BASE_URL}data/books.json`
 
 export function BooksPage() {
 	const [state, setState] = useState<LoadState<Book[]>>({ status: 'loading' })
@@ -19,12 +17,8 @@ export function BooksPage() {
 		async function load() {
 			setState({ status: 'loading' })
 			try {
-				const response = await fetch(DATA_URL, { signal: controller.signal })
-				if (!response.ok) {
-					throw new Error(`Server answered with status ${response.status}`)
-				}
-				const data: unknown = await response.json()
-				setState({ status: 'success', data: parseBooks(data) })
+				const books = await fetchBooks(controller.signal)
+				setState({ status: 'success', data: books })
 			} catch (error) {
 				if (error instanceof DOMException && error.name === 'AbortError') {
 					return
