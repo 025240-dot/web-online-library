@@ -37,6 +37,8 @@ export function BookModal({ book, onClose }: BookModalProps) {
 						alt={book.coverAlt}
 						width={60}
 						height={90}
+						loading="lazy"
+						decoding="async"
 					/>
 				)}
 				<h2>{book.title}</h2>

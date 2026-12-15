@@ -15,6 +15,8 @@ export function BookCard({ book, onOpen }: BookCardProps) {
 					alt={book.coverAlt}
 					width={60}
 					height={90}
+					loading="lazy"
+					decoding="async"
 				/>
 			)}
 			<h2>

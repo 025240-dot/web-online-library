@@ -4,6 +4,8 @@ import { HomePage } from './pages/HomePage'
 import { BooksPage } from './pages/BooksPage'
 import { BookDetailPage } from './pages/BookDetailPage'
 import { AddBookPage } from './pages/AddBookPage'
+import { LoginPage } from './pages/LoginPage'
+import { RequireAdmin } from './components/RequireAdmin'
 
 export function App() {
 	return (
@@ -27,7 +29,15 @@ export function App() {
 					/>
 					<Route
 						path="add"
-						element={<AddBookPage />}
+						element={
+							<RequireAdmin>
+								<AddBookPage />
+							</RequireAdmin>
+						}
+					/>
+					<Route
+						path="login"
+						element={<LoginPage />}
 					/>
 					<Route
 						path="*"

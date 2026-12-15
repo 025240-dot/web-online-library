@@ -49,7 +49,23 @@ export function BooksPage() {
 	}, [state, search, genre])
 
 	if (state.status === 'loading') {
-		return <p role="status">Loading books…</p>
+		return (
+			<>
+				<h1>Book catalog</h1>
+				<p role="status">Loading books…</p>
+				<ul
+					className="cards"
+					aria-hidden="true"
+				>
+					{Array.from({ length: 4 }, (_, index) => (
+						<li
+							key={index}
+							className="card card-skeleton"
+						/>
+					))}
+				</ul>
+			</>
+		)
 	}
 
 	if (state.status === 'error') {

@@ -54,6 +54,7 @@ export function BookDetailPage() {
 					alt={book.coverAlt}
 					width={120}
 					height={180}
+					decoding="async"
 				/>
 			)}
 			<h1>{book.title}</h1>

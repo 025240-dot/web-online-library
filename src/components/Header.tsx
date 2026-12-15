@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { NavLink } from 'react-router-dom'
+import { useAuth } from '../auth/AuthContext'
 
 type Theme = 'light' | 'dark'
 
@@ -21,6 +22,7 @@ function readSavedTheme(): Theme | null {
 }
 
 export function Header() {
+	const { user, status, signOut } = useAuth()
 	const [theme, setTheme] = useState<Theme>(
 		() => readSavedTheme() ?? getSystemTheme()
 	)
@@ -62,19 +64,43 @@ export function Header() {
 					<li>
 						<NavLink to="/books">Books</NavLink>
 					</li>
-					<li>
-						<NavLink to="/add">Add book</NavLink>
-					</li>
+					{user?.role === 'admin' && (
+						<li>
+							<NavLink to="/add">Add book</NavLink>
+						</li>
+					)}
 				</ul>
 			</nav>
-			<button
-				type="button"
-				className="theme-toggle"
-				aria-pressed={theme === 'dark'}
-				onClick={toggleTheme}
-			>
-				{theme === 'dark' ? 'Light theme' : 'Dark theme'}
-			</button>
+			<div className="header-actions">
+				{status === 'ready' &&
+					(user ? (
+						<span className="auth-user">
+							<span>{user.name}</span>
+							<button
+								type="button"
+								className="link-button"
+								onClick={() => void signOut()}
+							>
+								Sign out
+							</button>
+						</span>
+					) : (
+						<NavLink
+							className="sign-in"
+							to="/login"
+						>
+							Sign in
+						</NavLink>
+					))}
+				<button
+					type="button"
+					className="theme-toggle"
+					aria-pressed={theme === 'dark'}
+					onClick={toggleTheme}
+				>
+					{theme === 'dark' ? 'Light theme' : 'Dark theme'}
+				</button>
+			</div>
 		</header>
 	)
 }
