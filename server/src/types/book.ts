@@ -12,7 +12,7 @@ export interface Book {
 	title: string
 	author: string
 	year: number
-	genre: Genre
+	genres: Genre[]
 	description: string
 	cover: string | null
 	coverAlt: string

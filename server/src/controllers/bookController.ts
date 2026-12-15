@@ -3,25 +3,26 @@ import { bookService } from '../services/bookService.js'
 import type { ListQuery } from '../types/book.js'
 
 export const bookController = {
-	list(_req: Request, res: Response) {
-		res.json(bookService.list(res.locals.query as ListQuery))
+	async list(_req: Request, res: Response) {
+		res.json(await bookService.list(res.locals.query as ListQuery))
 	},
 
-	get(req: Request, res: Response) {
-		res.json(bookService.get(Number(req.params.id)))
+	async get(req: Request, res: Response) {
+		res.json(await bookService.get(Number(req.params.id)))
 	},
 
-	create(req: Request, res: Response) {
-		const book = bookService.create(req.body)
+	async create(req: Request, res: Response) {
+		const book = await bookService.create(req.body)
 		res.status(201).location(`${req.baseUrl}/${book.id}`).json(book)
 	},
 
-	update(req: Request, res: Response) {
-		res.json(bookService.update(Number(req.params.id), req.body))
+	async update(req: Request, res: Response) {
+		const book = await bookService.update(Number(req.params.id), req.body)
+		res.json(book)
 	},
 
-	remove(req: Request, res: Response) {
-		bookService.remove(Number(req.params.id))
+	async remove(req: Request, res: Response) {
+		await bookService.remove(Number(req.params.id))
 		res.status(204).end()
 	}
 }

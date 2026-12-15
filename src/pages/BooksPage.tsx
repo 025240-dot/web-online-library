@@ -43,7 +43,7 @@ export function BooksPage() {
 				!query ||
 				book.title.toLowerCase().includes(query) ||
 				book.author.toLowerCase().includes(query)
-			const matchesGenre = !genre || book.genre === genre
+			const matchesGenre = !genre || book.genres.includes(genre)
 			return matchesSearch && matchesGenre
 		})
 	}, [state, search, genre])

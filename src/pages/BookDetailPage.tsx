@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { fetchBook } from '../api/books'
-import { GENRE_LABELS, type Book } from '../types/book'
+import { formatGenres, type Book } from '../types/book'
 import type { LoadState } from '../types/state'
 
 export function BookDetailPage() {
@@ -58,7 +58,7 @@ export function BookDetailPage() {
 			)}
 			<h1>{book.title}</h1>
 			<p>
-				{book.author}, {book.year}. {GENRE_LABELS[book.genre]}
+				{book.author}, {book.year}. {formatGenres(book.genres)}
 			</p>
 			<p>{book.description}</p>
 			{book.url && (

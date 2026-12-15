@@ -15,7 +15,9 @@ function isBook(value: unknown): value is Book {
 		typeof value.title === 'string' &&
 		typeof value.author === 'string' &&
 		Number.isInteger(value.year) &&
-		isGenre(value.genre) &&
+		Array.isArray(value.genres) &&
+		value.genres.length > 0 &&
+		value.genres.every(isGenre) &&
 		typeof value.description === 'string' &&
 		(typeof value.cover === 'string' || value.cover === null) &&
 		typeof value.coverAlt === 'string' &&

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { GENRE_LABELS, type Book } from '../types/book'
+import { formatGenres, type Book } from '../types/book'
 
 interface BookModalProps {
 	book: Book | null
@@ -41,7 +41,7 @@ export function BookModal({ book, onClose }: BookModalProps) {
 				)}
 				<h2>{book.title}</h2>
 				<p>
-					{book.author}, {book.year}. {GENRE_LABELS[book.genre]}
+					{book.author}, {book.year}. {formatGenres(book.genres)}
 				</p>
 				<p>{book.description}</p>
 				{book.url && (

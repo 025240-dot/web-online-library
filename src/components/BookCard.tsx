@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { GENRE_LABELS, type Book } from '../types/book'
+import { formatGenres, type Book } from '../types/book'
 
 interface BookCardProps {
 	book: Book
@@ -23,7 +23,7 @@ export function BookCard({ book, onOpen }: BookCardProps) {
 			<p>{book.description}</p>
 			<div className="card-footer">
 				<p>
-					{book.author}, {book.year}. {GENRE_LABELS[book.genre]}
+					{book.author}, {book.year}. {formatGenres(book.genres)}
 				</p>
 				{onOpen && (
 					<button

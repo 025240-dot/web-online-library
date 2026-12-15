@@ -6,9 +6,11 @@ async function addBook(values: FormValues): Promise<void> {
 	if (!values.genre) return
 
 	await createBook({
-		...values,
-		genre: values.genre,
-		year: Number(values.year)
+		title: values.title,
+		author: values.author,
+		year: Number(values.year),
+		genres: [values.genre],
+		description: values.description
 	})
 }
 

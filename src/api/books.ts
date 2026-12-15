@@ -15,7 +15,7 @@ export interface NewBook {
 	title: string
 	author: string
 	year: number
-	genre: Genre
+	genres: Genre[]
 	description: string
 }
 

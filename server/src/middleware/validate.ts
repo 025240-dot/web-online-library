@@ -1,6 +1,11 @@
 import type { RequestHandler } from 'express'
 import { ApiError, type FieldError } from '../errors.js'
-import { GENRES, SORT_FIELDS, type ListQuery } from '../types/book.js'
+import {
+	GENRES,
+	SORT_FIELDS,
+	type Genre,
+	type ListQuery
+} from '../types/book.js'
 
 function isOneOf<T extends string>(
 	values: readonly T[],
@@ -34,10 +39,27 @@ export const validateBook: RequestHandler = (req, _res, next) => {
 	const title = text('title', 150)
 	const author = text('author', 100)
 	const description = text('description', 1000)
-	const { year, genre } = body
+	const { year } = body
 	const url = body.url ?? ''
 	const cover = body.cover ?? null
 	const maxYear = new Date().getFullYear()
+	const rawGenres = body.genres
+	const genres: Genre[] = []
+	const genresAreValid =
+		Array.isArray(rawGenres) &&
+		rawGenres.length > 0 &&
+		rawGenres.length <= GENRES.length &&
+		rawGenres.every(genre => isOneOf(GENRES, genre)) &&
+		new Set(rawGenres).size === rawGenres.length
+
+	if (!genresAreValid) {
+		fields.push({
+			field: 'genres',
+			message: `One or more of: ${GENRES.join(', ')}`
+		})
+	} else {
+		genres.push(...(rawGenres as Genre[]))
+	}
 
 	if (
 		typeof year !== 'number' ||
@@ -49,9 +71,6 @@ export const validateBook: RequestHandler = (req, _res, next) => {
 			field: 'year',
 			message: `Integer from 1000 to ${maxYear}`
 		})
-	}
-	if (!isOneOf(GENRES, genre)) {
-		fields.push({ field: 'genre', message: `One of: ${GENRES.join(', ')}` })
 	}
 	if (typeof url !== 'string' || (url && !isWebUrl(url))) {
 		fields.push({ field: 'url', message: 'Must be an http(s) link' })
@@ -69,7 +88,7 @@ export const validateBook: RequestHandler = (req, _res, next) => {
 		author,
 		description,
 		year,
-		genre,
+		genres,
 		url,
 		cover,
 		coverAlt: cover ? `Cover of ${title}` : ''

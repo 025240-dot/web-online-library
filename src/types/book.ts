@@ -12,9 +12,13 @@ export interface Book {
 	title: string
 	author: string
 	year: number
-	genre: Genre
+	genres: Genre[]
 	description: string
 	cover: string | null
 	coverAlt: string
 	url: string
+}
+
+export function formatGenres(genres: Genre[]): string {
+	return genres.map(genre => GENRE_LABELS[genre]).join(', ')
 }

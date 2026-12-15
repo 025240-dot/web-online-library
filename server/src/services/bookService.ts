@@ -7,59 +7,32 @@ function notFound(id: number): ApiError {
 }
 
 export const bookService = {
-	list({ page, limit, search, genre, sort, order }: ListQuery) {
-		const query = search.toLowerCase()
-		const direction = order === 'asc' ? 1 : -1
-
-		const found = bookStorage
-			.findAll()
-			.filter(
-				book =>
-					(!genre || book.genre === genre) &&
-					(book.title.toLowerCase().includes(query) ||
-						book.author.toLowerCase().includes(query))
-			)
-			.sort((a, b) => {
-				const left = a[sort]
-				const right = b[sort]
-				return typeof left === 'number'
-					? (left - Number(right)) * direction
-					: left.localeCompare(String(right)) * direction
-			})
-
-		return {
-			data: found.slice((page - 1) * limit, page * limit),
-			pagination: {
-				page,
-				limit,
-				total: found.length,
-				totalPages: Math.ceil(found.length / limit)
-			}
-		}
+	list(query: ListQuery) {
+		return bookStorage.list(query)
 	},
 
-	get(id: number): Book {
-		const book = bookStorage.findById(id)
+	async get(id: number): Promise<Book> {
+		const book = await bookStorage.get(id)
 		if (!book) {
 			throw notFound(id)
 		}
 		return book
 	},
 
-	create(input: BookInput): Book {
+	create(input: BookInput) {
 		return bookStorage.create(input)
 	},
 
-	update(id: number, input: BookInput): Book {
-		const book = bookStorage.update(id, input)
+	async update(id: number, input: BookInput): Promise<Book> {
+		const book = await bookStorage.update(id, input)
 		if (!book) {
 			throw notFound(id)
 		}
 		return book
 	},
 
-	remove(id: number): void {
-		if (!bookStorage.remove(id)) {
+	async remove(id: number): Promise<void> {
+		if (!(await bookStorage.remove(id))) {
 			throw notFound(id)
 		}
 	}
