@@ -1,4 +1,5 @@
 import { Router } from 'express'
+import { authenticate, requireAdmin, requireCsrf } from '../auth/middleware.js'
 import { bookController } from '../controllers/bookController.js'
 import {
 	validateBook,
@@ -9,7 +10,30 @@ import {
 export const booksRouter = Router()
 
 booksRouter.get('/', validateListQuery, bookController.list)
-booksRouter.post('/', validateBook, bookController.create)
 booksRouter.get('/:id', validateId, bookController.get)
-booksRouter.put('/:id', validateId, validateBook, bookController.update)
-booksRouter.delete('/:id', validateId, bookController.remove)
+
+booksRouter.post(
+	'/',
+	authenticate,
+	requireAdmin,
+	requireCsrf,
+	validateBook,
+	bookController.create
+)
+booksRouter.put(
+	'/:id',
+	authenticate,
+	requireAdmin,
+	requireCsrf,
+	validateId,
+	validateBook,
+	bookController.update
+)
+booksRouter.delete(
+	'/:id',
+	authenticate,
+	requireAdmin,
+	requireCsrf,
+	validateId,
+	bookController.remove
+)

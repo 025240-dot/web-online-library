@@ -22,6 +22,14 @@ function isWebUrl(value: string): boolean {
 	return URL.canParse(value) && /^https?:/.test(value)
 }
 
+function isCoverPath(value: string): boolean {
+	return (
+		value === '' ||
+		/^images\/[\w.-]+\.(jpe?g|png|webp|avif)$/i.test(value) ||
+		isWebUrl(value)
+	)
+}
+
 // Checks the body of POST and PUT and keeps only the known fields
 export const validateBook: RequestHandler = (req, _res, next) => {
 	const body = (req.body ?? {}) as Record<string, unknown>
@@ -75,8 +83,14 @@ export const validateBook: RequestHandler = (req, _res, next) => {
 	if (typeof url !== 'string' || (url && !isWebUrl(url))) {
 		fields.push({ field: 'url', message: 'Must be an http(s) link' })
 	}
-	if (cover !== null && typeof cover !== 'string') {
-		fields.push({ field: 'cover', message: 'Must be a string or null' })
+	if (
+		cover !== null &&
+		(typeof cover !== 'string' || (cover !== '' && !isCoverPath(cover)))
+	) {
+		fields.push({
+			field: 'cover',
+			message: 'Must be null, an http(s) link or a local images/ path'
+		})
 	}
 
 	if (fields.length > 0) {
@@ -93,6 +107,33 @@ export const validateBook: RequestHandler = (req, _res, next) => {
 		cover,
 		coverAlt: cover ? `Cover of ${title}` : ''
 	}
+	next()
+}
+
+const EMAIL_FORMAT = /^[^@\s]+@[^@\s]+\.[^@\s]+$/
+
+export const validateLogin: RequestHandler = (req, _res, next) => {
+	const body = (req.body ?? {}) as Record<string, unknown>
+	const email =
+		typeof body.email === 'string' ? body.email.trim().toLowerCase() : ''
+	const password = typeof body.password === 'string' ? body.password : ''
+	const fields: FieldError[] = []
+
+	if (!EMAIL_FORMAT.test(email) || email.length > 255) {
+		fields.push({ field: 'email', message: 'Enter a valid email address' })
+	}
+	if (password.length < 8 || password.length > 200) {
+		fields.push({
+			field: 'password',
+			message: 'Password must be from 8 to 200 characters'
+		})
+	}
+
+	if (fields.length > 0) {
+		throw invalid(fields)
+	}
+
+	req.body = { email, password }
 	next()
 }
 

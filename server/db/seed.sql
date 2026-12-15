@@ -204,11 +204,11 @@ JOIN books b ON b.title = seed.title
 JOIN genres g ON g.slug = seed.slug;
 
 INSERT INTO users (name, email, password_hash, role) VALUES
-	('Elvira Andriiv', 'elvira@example.com', 'seed-placeholder', 'admin'),
-	('Olena Kovalenko', 'olena@example.com', 'seed-placeholder', 'reader'),
-	('Maksym Bondar', 'maksym@example.com', 'seed-placeholder', 'reader'),
-	('Iryna Melnyk', 'iryna@example.com', 'seed-placeholder', 'reader'),
-	('Bohdan Tkachenko', 'bohdan@example.com', 'seed-placeholder', 'reader');
+	('Elvira Andriiv', 'elvira@example.com', '$2b$12$ccbIrS9rslkYy7mElyUSTuvhEmeV7ix10/sTyWkrU.22A12XQaVM2', 'admin'),
+	('Olena Kovalenko', 'olena@example.com', '$2b$12$o59MYoqkSgmrjbqm7JN9/OSrRJWq9NbJWAfXOy.zRn2VrHI4ZCgNq', 'reader'),
+	('Maksym Bondar', 'maksym@example.com', '$2b$12$o59MYoqkSgmrjbqm7JN9/OSrRJWq9NbJWAfXOy.zRn2VrHI4ZCgNq', 'reader'),
+	('Iryna Melnyk', 'iryna@example.com', '$2b$12$o59MYoqkSgmrjbqm7JN9/OSrRJWq9NbJWAfXOy.zRn2VrHI4ZCgNq', 'reader'),
+	('Bohdan Tkachenko', 'bohdan@example.com', '$2b$12$o59MYoqkSgmrjbqm7JN9/OSrRJWq9NbJWAfXOy.zRn2VrHI4ZCgNq', 'reader');
 
 INSERT INTO reading_statuses (user_id, book_id, status, progress)
 SELECT u.id, b.id, seed.status, seed.progress
