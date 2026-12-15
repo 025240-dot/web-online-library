@@ -44,7 +44,7 @@ export function BookDetailPage() {
 	const book = state.data
 
 	return (
-		<article>
+		<article className="card">
 			<p>
 				<Link to="/books">← Back to catalog</Link>
 			</p>
@@ -52,8 +52,8 @@ export function BookDetailPage() {
 				<img
 					src={book.cover}
 					alt={book.coverAlt}
-					width={200}
-					height={300}
+					width={120}
+					height={180}
 				/>
 			)}
 			<h1>{book.title}</h1>

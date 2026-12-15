@@ -19,8 +19,8 @@ export function BookList({
 	onOpenBook
 }: BookListProps) {
 	return (
-		<section aria-labelledby="catalog-title">
-			<h2 id="catalog-title">Book catalog</h2>
+		<>
+			<h1>Book catalog</h1>
 
 			<form
 				className="filters"
@@ -56,9 +56,9 @@ export function BookList({
 			</form>
 
 			{books.length === 0 ? (
-				<p>No books match the current filters.</p>
+				<p className="status">No books match the current filters.</p>
 			) : (
-				<ul className="book-list">
+				<ul className="cards">
 					{books.map(book => (
 						<BookCard
 							key={book.id}
@@ -68,6 +68,6 @@ export function BookList({
 					))}
 				</ul>
 			)}
-		</section>
+		</>
 	)
 }

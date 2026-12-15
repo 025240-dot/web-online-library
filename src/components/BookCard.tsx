@@ -8,34 +8,30 @@ interface BookCardProps {
 
 export function BookCard({ book, onOpen }: BookCardProps) {
 	return (
-		<li className="book-card">
-			{book.cover ? (
+		<li className="card">
+			{book.cover && (
 				<img
 					src={book.cover}
 					alt={book.coverAlt}
-					width={120}
-					height={180}
-				/>
-			) : (
-				<div
-					className="book-card__placeholder"
-					aria-hidden="true"
+					width={60}
+					height={90}
 				/>
 			)}
-			<div className="book-card__body">
-				<h3>
-					<Link to={`/books/${book.id}`}>{book.title}</Link>
-				</h3>
-				<p className="book-card__meta">
+			<h2>
+				<Link to={`/books/${book.id}`}>{book.title}</Link>
+			</h2>
+			<p>{book.description}</p>
+			<div className="card-footer">
+				<p>
 					{book.author}, {book.year}. {GENRE_LABELS[book.genre]}
 				</p>
-				<p className="book-card__description">{book.description}</p>
 				{onOpen && (
 					<button
 						type="button"
+						className="card-action"
 						onClick={() => onOpen(book)}
 					>
-						Quick view
+						Quick view<span className="visually-hidden"> of {book.title}</span>
 					</button>
 				)}
 			</div>

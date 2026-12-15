@@ -10,6 +10,11 @@
 	padding: 0;
 }
 
+/* React renders into #root, its children must stay items of the body grid */
+#root {
+	display: contents;
+}
+
 body {
 	display: grid;
 	grid-template-columns: 1fr var(--sidebar-width);
@@ -171,8 +176,16 @@ textarea {
 
 input:user-invalid,
 select:user-invalid,
-textarea:user-invalid {
+textarea:user-invalid,
+input[aria-invalid='true'],
+select[aria-invalid='true'],
+textarea[aria-invalid='true'] {
 	border-color: var(--color-error);
+}
+
+.field-error {
+	display: block;
+	color: var(--color-error);
 }
 
 input[type='checkbox'] {
@@ -261,6 +274,10 @@ button:active,
 
 .card h2 {
 	margin-bottom: 0;
+}
+
+article.card {
+	margin-top: var(--space-md);
 }
 
 .card-footer {

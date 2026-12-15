@@ -80,7 +80,6 @@ export function BookForm({ onSubmit }: BookFormProps) {
 
 	return (
 		<form
-			className="book-form"
 			onSubmit={handleSubmit}
 			noValidate
 		>
@@ -101,109 +100,112 @@ export function BookForm({ onSubmit }: BookFormProps) {
 				</p>
 			)}
 
-			<label>
-				Title
-				<input
-					name="title"
-					value={values.title}
-					onChange={handleChange}
-					aria-invalid={Boolean(errors.title)}
-					aria-describedby={errors.title ? 'error-title' : undefined}
-				/>
-				{errors.title && (
-					<span
-						id="error-title"
-						className="field-error"
-						role="alert"
-					>
-						{errors.title}
-					</span>
-				)}
-			</label>
-
-			<label>
-				Author
-				<input
-					name="author"
-					value={values.author}
-					onChange={handleChange}
-					aria-invalid={Boolean(errors.author)}
-				/>
-				{errors.author && (
-					<span
-						className="field-error"
-						role="alert"
-					>
-						{errors.author}
-					</span>
-				)}
-			</label>
-
-			<label>
-				Year
-				<input
-					name="year"
-					type="number"
-					value={values.year}
-					onChange={handleChange}
-					aria-invalid={Boolean(errors.year)}
-				/>
-				{errors.year && (
-					<span
-						className="field-error"
-						role="alert"
-					>
-						{errors.year}
-					</span>
-				)}
-			</label>
-
-			<label>
-				Genre
-				<select
-					name="genre"
-					value={values.genre}
-					onChange={handleChange}
-					aria-invalid={Boolean(errors.genre)}
-				>
-					<option value="">Select genre</option>
-					{(Object.keys(GENRE_LABELS) as Genre[]).map(g => (
-						<option
-							key={g}
-							value={g}
+			<fieldset>
+				<legend>Book information</legend>
+				<label>
+					Title
+					<input
+						name="title"
+						value={values.title}
+						onChange={handleChange}
+						aria-invalid={Boolean(errors.title)}
+						aria-describedby={errors.title ? 'error-title' : undefined}
+					/>
+					{errors.title && (
+						<span
+							id="error-title"
+							className="field-error"
+							role="alert"
 						>
-							{GENRE_LABELS[g]}
-						</option>
-					))}
-				</select>
-				{errors.genre && (
-					<span
-						className="field-error"
-						role="alert"
+							{errors.title}
+						</span>
+					)}
+				</label>
+				<label>
+					Author
+					<input
+						name="author"
+						value={values.author}
+						onChange={handleChange}
+						aria-invalid={Boolean(errors.author)}
+					/>
+					{errors.author && (
+						<span
+							className="field-error"
+							role="alert"
+						>
+							{errors.author}
+						</span>
+					)}
+				</label>
+				<label>
+					Genre
+					<select
+						name="genre"
+						value={values.genre}
+						onChange={handleChange}
+						aria-invalid={Boolean(errors.genre)}
 					>
-						{errors.genre}
-					</span>
-				)}
-			</label>
+						<option value="">Select genre</option>
+						{(Object.keys(GENRE_LABELS) as Genre[]).map(g => (
+							<option
+								key={g}
+								value={g}
+							>
+								{GENRE_LABELS[g]}
+							</option>
+						))}
+					</select>
+					{errors.genre && (
+						<span
+							className="field-error"
+							role="alert"
+						>
+							{errors.genre}
+						</span>
+					)}
+				</label>
+				<label>
+					Year
+					<input
+						name="year"
+						type="number"
+						value={values.year}
+						onChange={handleChange}
+						aria-invalid={Boolean(errors.year)}
+					/>
+					{errors.year && (
+						<span
+							className="field-error"
+							role="alert"
+						>
+							{errors.year}
+						</span>
+					)}
+				</label>
+			</fieldset>
 
-			<label>
-				Description
-				<textarea
-					name="description"
-					value={values.description}
-					onChange={handleChange}
-					rows={4}
-					aria-invalid={Boolean(errors.description)}
-				/>
-				{errors.description && (
-					<span
-						className="field-error"
-						role="alert"
-					>
-						{errors.description}
-					</span>
-				)}
-			</label>
+			<fieldset>
+				<legend>Additional details</legend>
+				<label>
+					Description
+					<textarea
+						name="description"
+						value={values.description}
+						onChange={handleChange}
+						rows={4}
+						aria-invalid={Boolean(errors.description)}
+					/>
+					{errors.description && (
+						<span
+							className="field-error"
+							role="alert"
+						>
+							{errors.description}
+						</span>
+					)}
+				</label>
+			</fieldset>
 
 			<button
 				type="submit"
